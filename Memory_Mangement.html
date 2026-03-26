@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Management Notes</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        display: flex;
+        background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+        color: #fff;
+      }
+      .sidebar {
+        width: 260px;
+        background: #151522;
+        padding: 20px;
+        height: 100vh;
+        position: fixed;
+        overflow: auto;
+      }
+      .sidebar h2 {
+        color: #00d4ff;
+        margin-bottom: 15px;
+      }
+      .sidebar a {
+        display: block;
+        color: #ccc;
+        text-decoration: none;
+        margin: 8px 0;
+      }
+      .sidebar a:hover {
+        color: #00d4ff;
+      }
+      .main {
+        margin-left: 260px;
+        padding: 30px;
+        width: 100%;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(10px);
+      }
+      .card h2 {
+        cursor: pointer;
+        color: #00d4ff;
+      }
+      .content {
+        display: none;
+        margin-top: 10px;
+        line-height: 1.7;
+        color: #ddd;
+      }
+      .image-box {
+        text-align: center;
+        margin: 15px 0;
+      }
+      .image-box img {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 12px;
+        transition: 0.3s;
+      }
+      .image-box img:hover {
+        transform: scale(1.05);
+      }
+      @media (max-width: 768px) {
+        .sidebar {
+          position: relative;
+          width: 100%;
+          height: auto;
+        }
+        .main {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h2>📘 Contents</h2>
+      <a href="#intro">Introduction</a>
+      <a href="#h">3.1 Hierarchy</a>
+      <a href="#f">3.2 Function</a>
+      <a href="#mono">3.3 Mono</a>
+      <a href="#multi">3.4 Multi</a>
+      <a href="#share">3.5 Sharing</a>
+      <a href="#partition">3.6 Partition</a>
+      <a href="#frag">3.7 Fragment</a>
+      <a href="#vm">3.8 Virtual</a>
+    </div>
+
+    <div class="main">
+      <h1>Unit 3: Memory Management</h1>
+
+      <!-- INTRO -->
+      <div class="card" id="intro">
+        <h2 onclick="toggle(this)">Introduction</h2>
+        <div class="content">
+          Memory management is a critical aspect of operating systems that
+          ensures efficient use of the computer's memory resources. It controls
+          how memory is allocated and deallocated to processes, which is key to
+          both performance and stability.
+        </div>
+      </div>
+
+      <!-- 3.1 -->
+      <div class="card" id="h">
+        <h2 onclick="toggle(this)">3.1 Memory Hierarchy</h2>
+        <div class="content">
+          <p>
+            Memory hierarchy is the arrangement of different types of
+            memory/storage in a computer system based on speed, cost, and
+            capacity.
+          </p>
+          <img src="./Hierarchy.jpeg" alt="Hierarchy" /><br />
+
+          <h3>1. Registers</h3>
+          <p>
+            Registers are small, high-speed memory units located in the CPU.
+            They are used to store the most frequently used data and
+            instructions. Registers have the fastest access time and the
+            smallest storage capacity, typically ranging from 16 to 64 bits.
+          </p>
+
+          <h3>2. Cache Memory</h3>
+          <p>
+            Cache memory is a small, fast memory unit located close to the CPU.
+            It stores frequently used data and instructions that have been
+            recently accessed from the main memory. Cache memory is designed to
+            minimize the time it takes to access data by providing the CPU with
+            quick access to frequently used data.
+          </p>
+
+          <h3>3. Main Memory (RAM)</h3>
+          <p>
+            Main memory, also known as RAM (Random Access Memory), is the
+            primary memory of a computer system. It has a larger storage
+            capacity than cache memory, but it is slower. Main memory is used to
+            store data and instructions that are currently in use by the CPU.
+          </p>
+
+          <h4>Types of Main Memory</h4>
+          <ul>
+            <li>
+              <strong>Static RAM (SRAM):</strong> Stores binary information in
+              flip-flops. Data remains valid as long as power is supplied. It
+              has faster access time and is used in cache memory.
+            </li>
+            <li>
+              <strong>Dynamic RAM (DRAM):</strong> Stores binary information as
+              charge in a capacitor. Requires periodic refreshing to maintain
+              data. It has higher density than SRAM.
+            </li>
+          </ul>
+
+          <h3>4. Secondary Storage</h3>
+          <p>
+            Secondary storage, such as hard disk drives (HDD) and solid-state
+            drives (SSD), is non-volatile memory with larger storage capacity
+            than main memory. It is used to store data and instructions not
+            currently in use by the CPU. It has slower access time but is more
+            cost-effective.
+          </p>
+
+          <h3>5. Magnetic Disk</h3>
+          <p>
+            Magnetic disks are circular plates made of metal or plastic coated
+            with magnetic material. They operate at high speed and are commonly
+            used for data storage in computers.
+          </p>
+
+          <h3>6. Magnetic Tape</h3>
+          <p>
+            Magnetic tape is a storage device coated with magnetic material on a
+            plastic film. It is mainly used for data backup. It has slower
+            access time because data must be accessed sequentially.
+          </p>
+
+          <h3>Characteristics of Memory Hierarchy</h3>
+          <ul>
+            <li>
+              <strong>Capacity:</strong> Total amount of data that can be
+              stored. Increases from top to bottom of the hierarchy.
+            </li>
+            <li>
+              <strong>Access Time:</strong> Time taken to read/write data.
+              Increases from top to bottom.
+            </li>
+            <li>
+              <strong>Performance:</strong> Frequently used data is stored in
+              faster memory to improve system performance.
+            </li>
+            <li>
+              <strong>Cost per Bit:</strong> Cost increases from bottom to top.
+              Internal memory is more expensive than external memory.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3.2 -->
+      <div class="card" id="f">
+        <h2 onclick="toggle(this)">3.2 Memory Function</h2>
+        <div class="content">
+          <h2>Functions of Memory</h2>
+
+          <ol>
+            <li>
+              <strong>Storage of Instructions and Data:</strong>
+              <ul>
+                <li>
+                  Memory holds both the program being executed and the data
+                  being processed.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <strong>Communication with CPU:</strong>
+              <ul>
+                <li>
+                  Memory provides instructions/data to CPU and stores processed
+                  results.
+                </li>
+              </ul>
+            </li>
+
+            <li>
+              <strong>Program Execution Support:</strong>
+              <ul>
+                <li>Stores temporary variables.</li>
+                <li>Provides stack and heap space.</li>
+              </ul>
+            </li>
+
+            <li>
+              <strong>Input/Output Data Storage:</strong>
+              <ul>
+                <li>Used as a buffer during I/O operations.</li>
+              </ul>
+            </li>
+
+            <li>
+              <strong>Protection and Sharing:</strong>
+              <ul>
+                <li>
+                  Modern operating systems manage memory so multiple processes
+                  can use it safely without interfering.
+                </li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 3.3 -->
+      <div class="card" id="mono">
+        <h2 onclick="toggle(this)">3.3 Mono Programming Model</h2>
+        <div class="content">
+          <h2>Monoprogramming</h2>
+          <h3>Definition</h3>
+          <p>
+            In a monoprogramming model, only one program is loaded into memory
+            and executed by the CPU at a time.
+          </p>
+
+          <h3>Characteristics</h3>
+          <ul>
+            <li>The CPU works on a single task from start to finish.</li>
+            <li>Once the program completes, another program can be loaded.</li>
+            <li>
+              If the program waits for input/output (I/O), the CPU also remains
+              idle, wasting processing power.
+            </li>
+            <li>Simple and easy to implement.</li>
+          </ul>
+
+          <h3>Advantages</h3>
+          <ul>
+            <li>
+              Easy to design and manage because only one program runs at a time.
+            </li>
+            <li>Requires less memory and fewer resources.</li>
+          </ul>
+
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>Wastes CPU time during I/O operations.</li>
+            <li>Inefficient resource utilization.</li>
+            <li>Slower execution if multiple users or programs need to run.</li>
+          </ul>
+
+          <h3>Example</h3>
+          <p>
+            Early operating systems like MS-DOS worked in monoprogramming mode —
+            running a single application at a time.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3.4 -->
+      <div class="card" id="multi">
+        <h2 onclick="toggle(this)">3.4 Multiprogramming Model</h2>
+        <div class="content">
+          <h2>Multiprogramming</h2>
+
+          <h3>Definition</h3>
+          <p>
+            In a multiprogramming model, multiple programs are kept in memory,
+            and the CPU executes them concurrently by switching between them.
+          </p>
+
+          <h3>Characteristics</h3>
+          <ul>
+            <li>
+              When one program is waiting for I/O, the CPU can switch to another
+              program.
+            </li>
+            <li>This increases CPU utilization because it rarely sits idle.</li>
+            <li>
+              The operating system uses job scheduling and memory management.
+            </li>
+          </ul>
+
+          <h3>Advantages</h3>
+          <ul>
+            <li>Better CPU utilization.</li>
+            <li>Multiple users/programs can share resources.</li>
+            <li>Faster processing as CPU does not wait for I/O.</li>
+          </ul>
+
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>More complex operating system required.</li>
+            <li>Needs larger memory and resource management.</li>
+            <li>Risk of deadlock and security issues.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3.5 -->
+      <div class="card" id="share">
+        <h2 onclick="toggle(this)">3.5 Sharing and Protection</h2>
+        <div class="content">
+          Sharing refers to the ability of multiple processes or users to access
+          the same resources such as memory, files, CPU, devices, or data. The
+          main purpose of sharing is to improve the overall efficiency of the
+          system by ensuring that resources are utilized effectively. It also
+          helps to reduce duplication of data or programs, since the same
+          resource can be accessed by many users instead of being copied
+          separately. Furthermore, sharing allows cooperative execution, where
+          different processes can work together by using common resources,
+          leading to better performance and collaboration.<br /><br />
+
+          Types of Sharing:
+          <h2>1. Resource Sharing</h2>
+
+          <h3>Time Sharing</h3>
+          <ul>
+            <li>Multiple processes share CPU in a scheduled manner.</li>
+            <li>Each process gets a time slice (quantum).</li>
+          </ul>
+
+          <h3>Space Sharing</h3>
+          <ul>
+            <li>
+              Resources like memory or disk space are divided among processes.
+            </li>
+            <li>Example: Partitioning memory among different programs.</li>
+          </ul>
+
+          <h3>Information Sharing</h3>
+          <ul>
+            <li>
+              Multiple users or processes share common files, databases, or
+              information.
+            </li>
+            <li>
+              Example: Google Docs allows multiple users to edit a single
+              document.
+            </li>
+          </ul>
+
+          <h3>Benefits</h3>
+          <ul>
+            <li>Efficient use of resources.</li>
+            <li>Encourages collaboration.</li>
+            <li>Reduces duplication of data and programs.</li>
+          </ul>
+
+          <h3>Challenges</h3>
+          <ul>
+            <li>
+              May cause conflicts if two processes try to access the same
+              resource at the same time.
+            </li>
+            <li>
+              Requires mechanisms to ensure consistency and prevent unauthorized
+              access.
+            </li>
+          </ul>
+
+          <h2>2. Protection</h2>
+
+          <p>
+            Protection is the mechanism that controls access to computer
+            resources and ensures that processes and users use them in a safe
+            and reliable way. Its main purpose is to prevent unauthorized
+            access, avoid interference among processes, and maintain the
+            stability of the system.
+          </p>
+
+          <p>
+            By enforcing rules such as access permissions, memory boundaries,
+            and controlled sharing, protection ensures that each process can run
+            securely without affecting others. This not only safeguards
+            sensitive data and resources but also guarantees that the system
+            remains efficient, secure, and free from accidental or malicious
+            damage.
+          </p>
+
+          <h3>Goals of Protection</h3>
+          <ul>
+            <li>
+              <strong>Prevent Unauthorized Access:</strong> Ensure that only
+              permitted users/processes can access certain resources.
+            </li>
+            <li>
+              <strong>Ensure Controlled Sharing:</strong> Resources are shared
+              only according to defined policies.
+            </li>
+            <li>
+              <strong>Maintain System Stability:</strong> Prevent one faulty or
+              malicious program from crashing the entire system.
+            </li>
+            <li>
+              <strong>Provide Isolation:</strong> Each process runs in its own
+              protected memory space to avoid accidental modification of others.
+            </li>
+          </ul>
+
+          <h3>Mechanisms of Protection</h3>
+          <ul>
+            <li>
+              <strong>Access Control:</strong> Permissions on files, memory, or
+              devices (e.g., Read/Write/Execute).
+            </li>
+            <li>
+              <strong>Memory Protection:</strong> Bound registers, base and
+              limit registers, or paging to stop a process from accessing memory
+              outside its allocated region.
+            </li>
+            <li>
+              <strong>CPU Protection:</strong> Use of timers to avoid infinite
+              loops or CPU monopolization.
+            </li>
+            <li>
+              <strong>I/O Protection:</strong> Ensure that processes cannot
+              directly access devices without OS permission.
+            </li>
+          </ul>
+
+          <br /><br />
+
+          Protection ensures safe and controlled access and prevents
+          unauthorized use.
+        </div>
+      </div>
+
+      <!-- 3.6 -->
+      <div class="card" id="partition">
+        <h2 onclick="toggle(this)">3.6 Static and Dynamic Partition</h2>
+        <div class="content">
+          <h2>1. Static Partition</h2>
+
+          <p>
+            Static partitioning is a memory management technique in which main
+            memory is divided into fixed-sized partitions at the time of system
+            startup. Each partition can hold only one process at a time.
+          </p>
+
+          <p>
+            In this method, the size and number of partitions are determined
+            before execution and do not change during system operation. When a
+            process is loaded, it is placed into a partition large enough to
+            hold it. If the process is smaller than the partition, the remaining
+            space is wasted — this is called internal fragmentation.
+          </p>
+
+          <h3>Advantages</h3>
+          <ul>
+            <li>Low management overhead.</li>
+            <li>Simple and easy to implement.</li>
+          </ul>
+
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>
+              Causes internal fragmentation (wasted space inside partitions).
+            </li>
+            <li>
+              Fixed number of partitions limits the number of processes in
+              memory.
+            </li>
+            <li>
+              Inefficient use of memory since partition sizes cannot be
+              adjusted.
+            </li>
+          </ul>
+
+          <h3>Example</h3>
+          <p>
+            If memory is divided into four fixed partitions of 100 MB each, a
+            process requiring only 60 MB will still occupy one entire 100 MB
+            partition — wasting 40 MB.
+          </p>
+
+          <h2>2. Dynamic Partition</h2>
+
+          <p>
+            Dynamic partitioning is a memory management technique in which
+            partitions are created dynamically according to the exact size of
+            each process when it is loaded into memory.
+          </p>
+
+          <p>
+            Unlike static partitioning, the number and size of partitions are
+            not fixed. When a process arrives, the operating system allocates a
+            block of memory exactly equal (or close) to the process size. When
+            the process finishes, its allocated memory is freed and can be
+            reused by another process. However, over time, external
+            fragmentation may occur due to small unused gaps between memory
+            blocks.
+          </p>
+
+          <h3>Advantages</h3>
+          <ul>
+            <li>No internal fragmentation (memory allocated as needed).</li>
+            <li>More flexible and efficient memory utilization.</li>
+          </ul>
+
+          <h3>Disadvantages</h3>
+          <ul>
+            <li>May cause external fragmentation over time.</li>
+            <li>Requires more complex memory management algorithms.</li>
+          </ul>
+
+          <h3>Example</h3>
+          <p>
+            If a process of 60 MB arrives, the OS allocates exactly 60 MB. When
+            another process of 120 MB arrives, it allocates 120 MB. Memory use
+            is efficient, but gaps may appear after processes finish.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3.7 -->
+      <div class="card" id="frag">
+        <h2 onclick="toggle(this)">3.7 Fragmentation</h2>
+        <div class="content">
+          <h2>1. Internal Fragmentation</h2>
+
+          <p>
+            Internal fragmentation occurs when a process is allocated more
+            memory than it actually needs, and the unused space within the
+            allocated block remains wasted inside that partition.
+          </p>
+
+          <p>
+            This happens mainly in fixed-size (static) partitioning systems,
+            where memory is divided into fixed blocks. If a process does not
+            exactly fit the block size, the leftover space inside that block
+            cannot be used by any other process. Although the memory is
+            allocated, part of it stays unused — leading to internal
+            fragmentation.
+          </p>
+
+          <h3>Example</h3>
+          <p>Suppose memory is divided into fixed partitions of 100 MB each.</p>
+          <p>
+            If a process requires 70 MB, the remaining 30 MB in that partition
+            stays unused — this unused space is internal fragmentation.
+          </p>
+
+          <h3>Effects</h3>
+          <ul>
+            <li>Wastage of memory space.</li>
+            <li>Reduced system efficiency.</li>
+            <li>Occurs mostly in static partitioning.</li>
+          </ul>
+
+          <p>
+            <strong>Note:</strong> The unused space exists inside the allocated
+            partition.
+          </p>
+
+          <h2>2. External Fragmentation</h2>
+
+          <p>
+            External fragmentation occurs when free memory is scattered into
+            small, non-contiguous blocks. Even if the total free memory is
+            sufficient, it cannot be allocated as a single continuous block.
+          </p>
+
+          <p>
+            This typically happens in dynamic partitioning systems, where
+            processes are loaded and removed from memory at different times.
+            Over time, this creates small free spaces between allocated blocks
+            that are too small for new processes — resulting in fragmented free
+            memory.
+          </p>
+
+          <h3>Example</h3>
+          <p>
+            Suppose memory has free blocks of 40 MB, 50 MB, and 60 MB scattered
+            between used memory.
+          </p>
+          <p>
+            A new process of 120 MB cannot be loaded, even though total free
+            space (150 MB) is enough, because it’s not contiguous.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3.8 -->
+      <div class="card" id="vm">
+        <h2 onclick="toggle(this)">3.8 Virtual Memory and Paging</h2>
+        <div class="content">
+          <h2>1. Virtual Memory</h2>
+
+          <p>
+            Virtual memory is a memory management technique that allows a
+            computer to run larger programs or multiple programs simultaneously
+            even if the physical RAM is limited.
+          </p>
+
+          <p>
+            It gives the illusion to users and programs that they have a large,
+            continuous block of memory — called virtual address space — while in
+            reality, only parts of it are loaded into physical memory (RAM).
+          </p>
+
+          <p>
+            When a program is executed, not all parts of it are needed at once.
+            The operating system loads only the required portions into RAM and
+            keeps the rest on the hard disk (or secondary storage).
+          </p>
+
+          <p>
+            As the program runs, if it needs a portion not currently in RAM,
+            that part is fetched from disk into memory — this is called a
+            <strong>page fault</strong>.
+          </p>
+
+          <p>
+            Thus, virtual memory helps run large applications and improves
+            multitasking without needing large physical memory.
+            <img src="./virtualmemory.jpeg" alt="virtual memory" />
+          </p>
+          <h2>2. Paging</h2>
+
+          <p>
+            Paging is a memory management scheme used to implement virtual
+            memory. It divides both physical memory and virtual memory into
+            fixed-size blocks.
+          </p>
+
+          <ul>
+            <li>Blocks in virtual memory are called <strong>pages</strong>.</li>
+            <li>
+              Blocks in physical memory (RAM) are called
+              <strong>frames</strong>.
+            </li>
+          </ul>
+
+          <p>
+            When a program runs, its pages are loaded into available memory
+            frames — not necessarily in a continuous order.
+          </p>
+
+          <p>
+            The operating system maintains a <strong>page table</strong> that
+            keeps track of which page of the process is stored in which frame in
+            RAM.
+          </p>
+
+          <p>
+            This removes the problem of external fragmentation, since both pages
+            and frames are of equal size, and allows processes to use memory
+            efficiently.
+          </p>
+          <img src="./Paging.jpeg" alt="paging" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function toggle(el) {
+        let c = el.nextElementSibling;
+        c.style.display = c.style.display === "block" ? "none" : "block";
+      }
+    </script>
+  </body>
+</html>
