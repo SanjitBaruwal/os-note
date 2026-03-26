@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operating System Notes</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: #fff;
+        line-height: 1.6;
+      }
+
+      /* Header */
+      header {
+        text-align: center;
+        padding: 30px 10px;
+        font-size: 2rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      /* Container */
+      .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      /* Card Style */
+      .card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+      }
+
+      /* Headings */
+      h2 {
+        color: #ffd369;
+        margin-bottom: 10px;
+      }
+
+      h3 {
+        margin-top: 10px;
+        color: #00ffd5;
+      }
+
+      /* Buttons */
+      .btn {
+        margin-top: 10px;
+        padding: 8px 15px;
+        border: none;
+        border-radius: 20px;
+        background: #ffd369;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        header {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>Unit 1. Introduction of Operating System</header>
+
+    <div class="container" id="notes">
+      <div class="card">
+        <h2>1.1. Introduction</h2>
+        <p>
+          An operating system is a program that acts as an interface between the
+          user of a computer and the computer hardware which manages and
+          controls the execution of all kinds of programs. It mainly acts a
+          government for your system that has different departments to manage
+          different resources. The purpose of an operating system is to provide
+          an environment in which a user can execute programs conveniently and
+          efficiently. It does assignment of resources like memory, processors
+          and input / output devices to different processes that need the
+          resources. Eg: Linux, Unix, Windows, MS DOS, Android, macOS and iOS.
+        </p>
+        <button class="btn" onclick="copyText(this)">Copy</button>
+      </div>
+
+      <div class="card">
+        <h2>1.2. Functions of an Operating System</h2>
+
+        <p>
+          The functions of an Operating System (OS) can be explained as the key
+          roles it performs to manage a computer’s hardware and software, and to
+          provide services to users and applications. Some functions are:-
+        </p>
+
+        <h3>1. Process Management:</h3>
+        <p>
+          The OS handles all active programs (called processes) by managing
+          their creation, execution, and termination. It decides which process
+          gets the CPU and for how long, allowing multiple tasks to run smoothly
+          at the same time.
+        </p>
+
+        <h3>2. Resource Management:</h3>
+        <p>
+          When multiple processes run on the system and need different resources
+          like memory, input/output devices, the OS works as Resource Manager,
+          Its responsibility is to provide hardware to the user. It decreases
+          the load in the system.
+        </p>
+
+        <h3>3. Memory Management:</h3>
+        <p>
+          It keeps track of memory usage and allocates memory to programs when
+          needed. The OS ensures that each process uses its own space without
+          interfering with others, helping the system run efficiently.
+        </p>
+
+        <h3>4. File System Management:</h3>
+        <p>
+          The OS organizes and controls how data is stored and accessed in
+          storage devices. It allows users to create, read, write, and delete
+          files, while maintaining the structure of folders for easy navigation.
+        </p>
+
+        <h3>5. Device Management:</h3>
+        <p>
+          The OS controls all hardware devices like keyboards, printers, and
+          monitors. It uses special software called drivers to communicate with
+          these devices and ensures they work properly with running programs.
+        </p>
+
+        <h3>6. Security and Access Control:</h3>
+        <p>
+          To protect data and system resources, the OS provides user
+          authentication (like passwords) and permission settings. This ensures
+          that only authorized users can access or modify files and settings.
+        </p>
+
+        <h3>7. User Interface:</h3>
+        <p>
+          The OS provides a way for users to interact with the computer. This
+          can be a graphical interface with windows and icons (GUI) or a
+          command-line interface (CLI) where users type commands.
+        </p>
+
+        <h3>8. Networking:</h3>
+        <p>
+          Modern operating systems manage connections between computers over
+          networks. They help in sending and receiving data, enabling activities
+          like internet browsing and file sharing between devices.
+        </p>
+
+        <button class="btn" onclick="copyText(this)">Copy</button>
+      </div>
+
+      <div class="card">
+        <h2>1.3. Types of Operating System</h2>
+
+        <h3>1.3.1. Based on Processing Method</h3>
+
+        <p>
+          <b>i) Batch Operating System:</b><br />
+          In this OS, similar jobs are grouped (batched) and processed together
+          without user interaction. Users submit tasks to the operator, and the
+          OS runs them one by one. It was common in older systems. Example:
+          Payroll processing, exam result processing.
+        </p>
+
+        <p>
+          <b>ii) Time Sharing Operating System:</b><br />
+          This OS allows multiple users to share system time. The CPU gives a
+          small time slice to each user or task in rotation, making the system
+          seem fast and responsive. Example: Online booking systems.
+        </p>
+
+        <p>
+          <b>iii) Multiprocessing Operating System:</b><br />
+          This type uses more than one processor (CPU) to execute multiple tasks
+          at the same time. It improves speed and performance. Example: High-end
+          servers and supercomputers.
+        </p>
+
+        <p>
+          <b>iv) Multitasking Operating System:</b><br />
+          It allows one user to run multiple tasks at the same time. For
+          example, you can listen to music while browsing the internet and
+          typing a document. Example: Windows, macOS.
+        </p>
+
+        <p>
+          <b>v) Real Time Operating System:</b><br />
+          An RTOS responds quickly and reliably to inputs, often within
+          milliseconds. It is used in systems where timing is critical, like
+          airbag systems or medical devices. Example: Aircraft control systems,
+          industrial robots.
+        </p>
+
+        <p>
+          <b>vi) Distributed Operating System:</b><br />
+          In this OS, multiple computers are connected through a network and
+          work together as one system. Tasks are divided and shared among them
+          to increase efficiency. Example: Cloud systems like Google Drive,
+          distributed databases.
+        </p>
+
+        <h3>1.3.2. Based on User Interface</h3>
+
+        <p>
+          <b>i) Command-Line Interface (CLI):</b><br />
+          This type of OS lets users interact by typing commands. It is fast but
+          requires remembering commands. Example: MS-DOS, Linux terminal.
+        </p>
+
+        <p>
+          <b>ii) Graphical User Interface (GUI):</b><br />
+          In GUI-based OS, users interact through windows, icons, buttons, and
+          menus, using a mouse or touch. It is user-friendly and easy for
+          beginners. Example: Windows, macOS, Android.
+        </p>
+
+        <h3>1.3.3. Based on Mode of User</h3>
+
+        <p>
+          <b>i) Single-User OS:</b><br />
+          Only one user can use the system at a time. It may allow multitasking
+          but only for one person. Example: Windows 10 on a personal laptop.
+        </p>
+
+        <p>
+          <b>ii) Multi-User OS:</b><br />
+          Allows multiple users to access the computer system at the same time
+          or different times. It manages user logins and data separately.
+          Example: UNIX, Linux servers in computer labs.
+        </p>
+
+        <button class="btn" onclick="copyText(this)">Copy</button>
+      </div>
+    </div>
+
+    <script>
+      function copyText(btn) {
+        let text = btn.parentElement.innerText;
+        navigator.clipboard.writeText(text);
+        btn.innerText = "Copied!";
+        setTimeout(() => (btn.innerText = "Copy"), 2000);
+      }
+    </script>
+  </body>
+</html>
