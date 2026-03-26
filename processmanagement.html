@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Process & Scheduling | Interactive OS Notes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-microchip"></i> Process & Scheduling <span style="font-size:1.2rem;">✦</span></h1>
+        <div class="badge-group">
+            <span class="badge"><i class="far fa-file-code"></i> PCB · Process Control Block</span>
+            <span class="badge"><i class="fas fa-tachometer-alt"></i> Preemptive & Non-preemptive</span>
+            <span class="badge"><i class="fas fa-chart-line"></i> FCFS · SJF · SRTF</span>
+            <span class="badge"><i class="fas fa-layer-group"></i> Thread Lifecycle</span>
+        </div>
+        <p style="margin-top: 1rem; color: #2c4766; max-width: 90%;">Comprehensive notes on process life cycle, PCB, schedulers, CPU algorithms — modern OS essentials.</p>
+    </div>
+
+    <div class="note-grid">
+        <!-- Process Intro  -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-diagram-project"></i>
+                <h2>2.1 Introduction to Process and Program</h2>
+            </div>
+            <div class="card-body">
+                <p>
+                    A <strong>program</strong> is a passive entity that contains a set of instructions written to perform a specific task, 
+                    stored in secondary memory such as a hard disk. It becomes a process when it is loaded into main 
+                    memory and starts executing. A <strong>process</strong> is thus an active entity that includes the program code, its 
+                    current activity (such as the value of the program counter and the contents of registers), and the 
+                    resources allocated to it. Multiple processes can be created from the same program, each having its 
+                    own execution state and resources.
+                </p>
+                <!-- <div class="timeline-demo">
+                    <i class="fas fa-info-circle"></i> <strong>PCB key role:</strong> During context switch, register values are saved to PCB and restored when process resumes.
+                </div>
+                <div class="process-state-flow" style="margin-top: 1rem;">
+                    <span class="state-node"><i class="fas fa-plus-circle"></i> New</span>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <span class="state-node"><i class="fas fa-hourglass-half"></i> Ready</span>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <span class="state-node"><i class="fas fa-play"></i> Running</span>
+                    <span class="arrow"><i class="fas fa-arrow-right"></i></span>
+                    <span class="state-node"><i class="fas fa-stop"></i> Terminated</span>
+                    <span class="arrow"><i class="fas fa-exchange-alt"></i></span>
+                    <span class="state-node"><i class="fas fa-pause-circle"></i> Waiting/Blocked</span>
+                </div>
+                <p class="mt-2" style="margin-top: 1rem;"><i class="fas fa-sync-alt"></i> State transitions: I/O request → waiting, I/O complete → ready, dispatch → running, timeout → ready.</p> -->
+            </div>
+        </div>
+        
+        <!-- Process Life cycle  -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-diagram-project"></i>
+                <h2>2.2 Introduction to Process Life cycle</h2>
+            </div>
+
+            <div class="card-body">
+                <p>
+                   The process life cycle describes the stages a process goes through during its execution in the 
+operating system. It begins in the <strong>new</strong> state when created, then moves to <strong>ready</strong> when waiting for 
+CPU allocation. When the CPU is assigned, it enters the <strong>running</strong> state, and upon waiting for 
+input/output, it moves to <strong>waiting (blocked)</strong> state. Once I/O is completed, it returns to ready. Finally, 
+when execution finishes, it enters the <strong>terminated </strong>state. This cycle ensures orderly execution and 
+management of processes.
+                </p>
+
+                 </div>
+        </div>
+        <!-- process control block -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-diagram-project"></i>
+                <h2>2.2 Introduction to Process Life cycle</h2>
+            </div>
+
+            <div class="card-body">
+                <p>
+                   The process life cycle describes the stages a process goes through during its execution in the 
+operating system. It begins in the <strong>new</strong> state when created, then moves to <strong>ready</strong> when waiting for 
+CPU allocation. When the CPU is assigned, it enters the <strong>running</strong> state, and upon waiting for 
+input/output, it moves to <strong>waiting (blocked)</strong> state. Once I/O is completed, it returns to ready. Finally, 
+when execution finishes, it enters the <strong>terminated </strong>state. This cycle ensures orderly execution and 
+management of processes.
+                </p>
+
+                 </div>
+        </div>
+        <h2>2.3 process controls block</h2>
+        A Process Control Block (PCB) is a data structure used by the operating system to manage information 
+about a process. The process control keeps track of many important pieces of information needed to 
+manage processes efficiently. The diagram helps explain some of these key data items.
+
+        <!-- Schedulers + Queues -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-tasks"></i>
+                <h2>2.5 – 2.7 Process Scheduling & Schedulers</h2>
+            </div>
+            <div class="card-body">
+                <p><strong>Process scheduling</strong> maximizes CPU utilization, minimizes waiting time. Three main queues: <strong>Job Queue, Ready Queue, Device Queue</strong>.</p>
+                <div class="grid-2col">
+                    <div class="info-chip">
+                        <h3><i class="fas fa-bolt"></i> Short-Term Scheduler</h3>
+                        <p>CPU scheduler, runs every few ms, selects next process from ready queue → high frequency, minimal overhead.</p>
+                    </div>
+                    <div class="info-chip">
+                        <h3><i class="fas fa-exchange-alt"></i> Medium-Term Scheduler</h3>
+                        <p>Swapping processes in/out of memory to balance load, improves memory usage.</p>
+                    </div>
+                    <div class="info-chip">
+                        <h3><i class="fas fa-chart-simple"></i> Long-Term Scheduler</h3>
+                        <p>Controls degree of multiprogramming, admits jobs from job pool, balances CPU-bound and I/O-bound processes.</p>
+                    </div>
+                    <div class="info-chip">
+                        <h3><i class="fas fa-hand-peace"></i> Preemptive vs Non-Preemptive</h3>
+                        <p><strong>Preemptive:</strong> OS can interrupt running process (RR, priority). <strong>Non-preemptive:</strong> process runs until completion or yield (FCFS).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thread Concept + lifecycle -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-code-branch"></i>
+                <h2>2.9 Thread & Life Cycle</h2>
+            </div>
+            <div class="card-body">
+                <p>A <strong>thread</strong> is a lightweight subprocess sharing memory & resources of parent process → faster context switch. Example: web browser with render, download, UI threads.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0;">
+                    <span class="badge" style="background:#e1edfb;">🟢 New</span>
+                    <span class="badge" style="background:#e1edfb;">🔵 Runnable</span>
+                    <span class="badge" style="background:#e1edfb;">🟠 Running</span>
+                    <span class="badge" style="background:#e1edfb;">⚪ Blocked/Waiting</span>
+                    <span class="badge" style="background:#e1edfb;">⚫ Terminated</span>
+                </div>
+                <p>Thread states: New → Runnable → Running → (Blocked/Waiting) → Terminated. Ideal for high-performance servers & real-time apps.</p>
+            </div>
+        </div>
+
+        <!-- CPU Scheduling Algorithms - FCFS, SJF, SRTF with examples -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-chart-simple"></i>
+                <h2>2.10 CPU Scheduling Algorithms</h2>
+            </div>
+            <div class="card-body">
+                <!-- FCFS -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size:1.4rem; margin-bottom: 8px;"><i class="fas fa-clock"></i> First Come First Serve (FCFS)</h3>
+                    <p>Non-preemptive, executes in arrival order. <strong>Convoy effect</strong> may occur.</p>
+                    <table class="scheme-table">
+                        <thead><tr><th>Process</th><th>Arrival Time</th><th>Burst Time</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P1</td><td>0</td><td>5</td></tr>
+                            <tr><td>P2</td><td>1</td><td>3</td></tr>
+                            <tr><td>P3</td><td>2</td><td>8</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="timeline-demo"><i class="fas fa-chalkboard"></i> Execution order: P1 (5ms) → P2 (3ms) → P3 (8ms). <br> P3 waiting time = 5+3 = 8ms.</div>
+                </div>
+                
+                <!-- SJF Non-preemptive & Preemptive -->
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="font-size:1.4rem; margin-bottom: 8px;"><i class="fas fa-stopwatch"></i> Shortest Job First (SJF) / SRTF</h3>
+                    <p><strong>Non-preemptive SJF</strong> example: </p>
+                    <table class="scheme-table">
+                        <thead><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr></thead>
+                        <tbody><tr><td>P1</td><td>0</td><td>6</td></tr><tr><td>P2</td><td>2</td><td>3</td></tr><tr><td>P3</td><td>4</td><td>4</td></tr></tbody>
+                    </table>
+                    <div class="timeline-demo">⚡ Non-preemptive: At t=0 P1 runs 6ms, then P2 (3ms) → P3 (4ms). Avg waiting = (0 + (6-2)=4? Actually waiting: P2=4, P3=7) — optimal minimal avg wait.</div>
+                    <p style="margin-top: 12px;"><strong>SRTF (Preemptive SJF):</strong> Arrival: P1(0,8), P2(1,4), P3(2,2). Execution: t0 P1, t1 P2 preempts, t2 P3 preempts (burst 2), P3 completes at t4, then P2 resumes, P1 finishes last.</p>
+                    <div class="timeline-demo"><i class="fas fa-forward"></i> SRTF timeline: P1[0-1], P2[1-2], P3[2-4], P2[4-7], P1[7-14]. Better response time for short jobs.</div>
+                    <div class="info-chip" style="margin-top: 10px;">
+                        <i class="fas fa-lightbulb"></i> <strong>SRTF advantages:</strong> minimizes avg waiting time, responsive. <strong>Disadvantages:</strong> high context switch overhead, possible starvation for long processes.
+                    </div>
+                </div>
+
+                <!-- Additional example: SRTF detailed table as pdf -->
+                <div style="margin-top: 1rem;">
+                    <h3><i class="fas fa-microchip"></i> SRTF Detailed Example</h3>
+                    <table class="scheme-table">
+                        <thead><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr></thead>
+                        <tbody>
+                            <tr><td>P1</td><td>0</td><td>8</td></tr>
+                            <tr><td>P2</td><td>1</td><td>4</td></tr>
+                            <tr><td>P3</td><td>2</td><td>2</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="timeline-demo">
+                        🧠 <strong>SRTF order:</strong> t=0 P1 (rem 8), t=1 P2 arrives (rem 4 < P1 rem 7) → P2 runs; t=2 P3 arrives (burst 2 < P2 rem 3) → P3 runs; t=4 P3 finishes → P2 resumes (rem 3); t=7 P2 ends → P1 runs remaining 7ms → finishes t=14.
+                    </div>
+                </div>
+
+                <div class="grid-2col" style="margin-top: 1.5rem;">
+                    <div class="info-chip"><i class="fas fa-thumbs-up"></i> <strong>Advantages of SJF/SRTF:</strong> Minimal average waiting time, ideal for batch systems (if burst known).</div>
+                    <div class="info-chip"><i class="fas fa-exclamation-triangle"></i> <strong>Disadvantages:</strong> Starvation of long processes, difficulty predicting burst time in real systems.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preemptive & Non-Preemptive + extra queue diagram -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-random"></i>
+                <h2>Preemptive vs Non-Preemptive & Scheduling Queues</h2>
+            </div>
+            <div class="card-body">
+                <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between;">
+                    <div style="flex:1; min-width: 200px;">
+                        <h3><i class="fas fa-bell"></i> Preemptive</h3>
+                        <p>OS can forcibly pause current process for higher priority task. Used in Round Robin, priority-based, real-time systems → ensures responsiveness.</p>
+                    </div>
+                    <div style="flex:1; min-width: 200px;">
+                        <h3><i class="fas fa-hand"></i> Non-Preemptive</h3>
+                        <p>Process holds CPU until termination or I/O wait. Simple but may cause starvation (e.g., long FCFS).</p>
+                    </div>
+                </div>
+                <hr style="margin: 1rem 0; opacity:0.3;">
+                <p><strong>Process Scheduling Queues:</strong> Job Queue (all processes) → Long-term scheduler → Ready Queue → Short-term scheduler → CPU → if I/O required → Device Queue → then back to Ready Queue.</p>
+                <div class="timeline-demo" style="background: #e6f0f9; text-align:center;">
+                    <i class="fas fa-arrow-right"></i> Job Queue → Ready Queue → Running → (I/O) Device Queue → Ready Queue <i class="fas fa-redo-alt"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- extra notes about context and interactive behavior -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-copy"></i>
+                <h2>Quick Reference & Key Insights</h2>
+            </div>
+            <div class="card-body">
+                <div class="grid-2col">
+                    <div>
+                        <ul style="margin-left: 1.2rem;">
+                            <li><i class="fas fa-check-circle"></i> <strong>PCB</strong> contains all metadata: PID, PC, registers, memory limits.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Context switch</strong> saves process state into PCB.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Medium-term scheduler</strong> enables swapping, improves multiprogramming.</li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Throughput vs latency</strong> – scheduling algorithms trade-off.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                            <li><i class="fas fa-chart-line"></i> FCFS: simple but convoy effect.</li>
+                            <li><i class="fas fa-chart-line"></i> SJF: optimal avg waiting but starvation possible.</li>
+                            <li><i class="fas fa-chart-line"></i> SRTF: preemptive version, minimal waiting time, high overhead.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-demo" style="margin-top: 0.5rem;">
+                    💡 <strong>Thread vs Process:</strong> Threads share address space, lightweight; processes are isolated, heavier. Ideal for parallelism.
+                </div>
+                <button id="copySummaryBtn" class="btn-copy" style="margin-top: 1rem;"><i class="far fa-copy"></i> Copy summary snippet</button>
+            </div>
+        </div>
+        <footer>
+            <i class="fas fa-laptop-code"></i> Operating Systems Notes — Process Lifecycle, PCB, Scheduling Algorithms (FCFS, SJF, SRTF) | Modern reference
+        </footer>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // interactive copy feature for summary
+        const copyBtn = document.getElementById('copySummaryBtn');
+        if(copyBtn) {
+            copyBtn.addEventListener('click', () => {
+                const summaryText = `OS Process Scheduling Notes:
+- Process: program in execution. PCB stores state, PID, registers, etc.
+- States: New → Ready → Running → Waiting → Terminated.
+- Schedulers: Short-term (CPU), Medium-term (swapping), Long-term (job admission).
+- Scheduling Algorithms:
+   • FCFS: non-preemptive, convoy effect.
+   • SJF (non-preemptive): minimal avg waiting.
+   • SRTF (preemptive SJF): better response, context switch overhead.
+- Threads: lightweight, shared memory, states: New, Runnable, Running, Blocked, Terminated.
+- Preemptive scheduling allows OS to interrupt; Non-preemptive runs until yield.`;
+                navigator.clipboard.writeText(summaryText).then(() => {
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                    }, 1800);
+                }).catch(() => {
+                    alert("Could not copy manually");
+                });
+            });
+        }
+
+        // extra smooth hover highlight for code snippets if needed
+        const timelineBlocks = document.querySelectorAll('.timeline-demo');
+        timelineBlocks.forEach(block => {
+            block.addEventListener('click', function() {
+                this.style.transition = '0.1s';
+                this.style.backgroundColor = '#e2edf5';
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                }, 200);
+            });
+        });
+    })();
+</script>
+</body>
+</html>
